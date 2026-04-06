@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SamoBite — Order Now</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #F5A623;
+    --deep-orange: #E8530A;
+    --brown: #4A2000;
+    --dark-brown: #2C1200;
+    --cream: #FFF8EE;
+    --red: #D32F2F;
+    --green: #2E7D32;
+    --white: #FFFFFF;
+    --shadow: 0 8px 32px rgba(74,32,0,0.18);
+    --card-radius: 22px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ───────────────────────────── */
+  .hero {
+    background: linear-gradient(160deg, var(--dark-brown) 0%, #7B3500 60%, var(--deep-orange) 100%);
+    padding: 48px 20px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 30%, rgba(245,166,35,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-dots {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .logo-wrap {
+    display: inline-block;
+    background: white;
+    border-radius: 20px;
+    padding: 12px 28px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+    margin-bottom: 28px;
+    animation: popIn 0.7s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  .logo-wrap img { height: 90px; display: block; }
+
+  @keyframes popIn {
+    from { transform: scale(0.7) translateY(-20px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .hero-headline {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    line-height: 1.1;
+    animation: slideUp 0.6s 0.2s ease both;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.9);
+    font-size: clamp(0.95rem, 3.5vw, 1.15rem);
+    font-weight: 600;
+    margin-top: 12px;
+    max-width: 420px;
+    margin-inline: auto;
+    animation: slideUp 0.6s 0.4s ease both;
+  }
+  .warning-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff4e00, #ec9f05);
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 9px 18px;
+    border-radius: 50px;
+    margin-top: 20px;
+    box-shadow: 0 4px 16px rgba(232,83,10,0.5);
+    animation: pulse 2s infinite, slideUp 0.6s 0.6s ease both;
+    animation-fill-mode: both;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.04); }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  .urgency-strip {
+    background: var(--red);
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-align: center;
+    padding: 10px 16px;
+    letter-spacing: 0.4px;
+  }
+  .urgency-strip span { margin: 0 6px; }
+
+  /* ── MAIN CONTENT ───────────────────── */
+  .container { max-width: 520px; margin: 0 auto; padding: 0 16px 48px; }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--dark-brown);
+    margin: 36px 0 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    border-radius: 2px;
+    margin-left: 8px;
+  }
+
+  /* ── PRODUCT CARDS ──────────────────── */
+  .menu-cards { display: flex; flex-direction: column; gap: 16px; }
+
+  .product-card {
+    background: white;
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    border: 3px solid transparent;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--gold), var(--deep-orange));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .product-card.selected {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(245,166,35,0.28);
+  }
+  .product-card.selected::before { opacity: 1; }
+
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--dark-brown);
+    line-height: 1.2;
+  }
+  .card-badge {
+    background: linear-gradient(135deg, var(--gold), var(--deep-orange));
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 5px 14px;
+    border-radius: 30px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .card-desc {
+    color: #7A5230;
+    font-size: 0.9rem;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .card-actions {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 16px;
+  }
+  .select-btn {
+    flex: 1;
+    background: linear-gradient(135deg, var(--gold), var(--deep-orange));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 11px 20px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 12px rgba(232,83,10,0.35);
+  }
+  .select-btn:hover { transform: scale(1.04); box-shadow: 0 6px 18px rgba(232,83,10,0.45); }
+  .select-btn.selected-btn {
+    background: linear-gradient(135deg, #2E7D32, #43A047);
+    box-shadow: 0 4px 12px rgba(46,125,50,0.35);
+  }
+
+  .qty-control {
+    display: none; align-items: center; gap: 8px;
+    animation: fadeIn 0.3s ease;
+  }
+  .qty-control.show { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+  .qty-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid var(--gold);
+    background: white;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--deep-orange);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    line-height: 1;
+    padding-bottom: 2px;
+  }
+  .qty-btn:hover { background: var(--gold); color: white; }
+  .qty-num {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--dark-brown);
+    min-width: 24px;
+    text-align: center;
+  }
+
+  /* ── ORDER DETAILS ──────────────────── */
+  .order-details {
+    background: white;
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+    margin-top: 28px;
+  }
+  .order-details h3 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--dark-brown);
+    margin-bottom: 16px;
+  }
+
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--brown);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    border: 2.5px solid #E8D5B7;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    color: var(--dark-brown);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+
+  .delivery-options { display: flex; gap: 10px; }
+  .delivery-opt {
+    flex: 1;
+    border: 2.5px solid #E8D5B7;
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--brown);
+    transition: all 0.2s;
+    background: var(--cream);
+  }
+  .delivery-opt.active { border-color: var(--gold); background: #FFF3DB; color: var(--dark-brown); }
+  .delivery-opt span { display: block; font-size: 1.4rem; margin-bottom: 4px; }
+
+  /* ── TOTAL ──────────────────────────── */
+  .total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(135deg, var(--dark-brown), #7B3500);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 18px;
+  }
+  .total-label { color: rgba(255,255,255,0.8); font-weight: 700; font-size: 0.95rem; }
+  .total-amount {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+
+  /* ── CONFIRM BUTTON ─────────────────── */
+  .confirm-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--deep-orange) 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 17px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 1.25rem;
+    cursor: pointer;
+    margin-top: 16px;
+    box-shadow: 0 6px 24px rgba(232,83,10,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.5px;
+  }
+  .confirm-btn:hover { transform: scale(1.02); box-shadow: 0 10px 30px rgba(232,83,10,0.5); }
+  .confirm-btn:active { transform: scale(0.98); }
+
+  /* ── SUCCESS MESSAGE ────────────────── */
+  .success-toast {
+    display: none;
+    background: linear-gradient(135deg, #2E7D32, #43A047);
+    color: white;
+    border-radius: 18px;
+    padding: 22px 20px;
+    text-align: center;
+    margin-top: 16px;
+    animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  .success-toast.show { display: block; }
+  .success-toast h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .success-toast p { font-size: 0.95rem; font-weight: 600; opacity: 0.92; }
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white;
+    color: #2E7D32;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 10px 22px;
+    border-radius: 50px;
+    margin-top: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.15s;
+  }
+  .whatsapp-btn:hover { transform: scale(1.04); }
+
+  /* ── LIVE TALLY ─────────────────────── */
+  .tally-section {
+    background: var(--dark-brown);
+    border-radius: var(--card-radius);
+    padding: 22px;
+    margin-top: 28px;
+    color: white;
+  }
+  .tally-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tally-dot { width: 10px; height: 10px; background: #ff4e00; border-radius: 50%; animation: blink 1s infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .tally-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tally-card {
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .tally-card.full { grid-column: 1 / -1; background: rgba(245,166,35,0.12); }
+  .tally-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .tally-label { font-size: 0.8rem; color: rgba(255,255,255,0.65); margin-top: 4px; font-weight: 600; }
+
+  /* ── BOTTOM CTA ─────────────────────── */
+  .cta-section {
+    background: linear-gradient(160deg, var(--deep-orange), var(--dark-brown));
+    border-radius: var(--card-radius);
+    padding: 32px 24px;
+    text-align: center;
+    margin-top: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '🥟';
+    position: absolute;
+    font-size: 8rem;
+    top: -20px; right: -20px;
+    opacity: 0.08;
+    transform: rotate(20deg);
+  }
+  .cta-section h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 6px;
+  }
+  .cta-section p { color: rgba(255,255,255,0.8); font-size: 0.95rem; font-weight: 600; margin-bottom: 18px; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark-brown);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 1.1rem;
+    padding: 13px 34px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .cta-btn:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+
+  .trust-badge {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-align: center;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-top: 18px;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 20px 16px;
+    color: #B07040;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  /* Floating samosa emoji */
+  .float-emoji {
+    position: fixed;
+    pointer-events: none;
+    font-size: 2rem;
+    animation: floatUp 1.2s ease-out forwards;
+    z-index: 999;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to   { transform: translateY(-120px) scale(1.4); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="logo-wrap">
+    <img src="/mnt/user-data/uploads/SamoBite_logo_with_samosa_illustration.png" alt="SamoBite Logo"/>
+  </div>
+  <h1 class="hero-headline">CRISPY. JUICY.<br>UNFORGETTABLE. 🔥</h1>
+  <p class="hero-sub">Kenya's favorite samosas, now just one click away. Order fresh. Order fast.</p>
+  <div class="warning-badge">⚠️ Warning: Highly addictive. One bite is never enough 😅🔥</div>
+</section>
+
+<!-- URGENCY STRIP -->
+<div class="urgency-strip">
+  <span>🔥 Limited batch daily — first come, first served!</span>
+  <span>•</span>
+  <span>150+ samosas sold on our last drop 😮</span>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- MENU -->
+  <div class="section-title">🥟 Choose Your Order</div>
+  <div class="menu-cards">
+
+    <!-- Card 1 -->
+    <div class="product-card" id="card-premade" onclick="toggleCard('premade')">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Premade Beef Samosas</div>
+          <div class="card-desc">Ready-to-fry, fresh and packed with flavor</div>
+        </div>
+        <div class="card-badge">KES 400</div>
+      </div>
+      <div class="card-actions">
+        <button class="select-btn" id="btn-premade">Select</button>
+        <div class="qty-control" id="qty-premade">
+          <button class="qty-btn" onclick="changeQty(event,'premade',-1)">−</button>
+          <span class="qty-num" id="num-premade">1</span>
+          <button class="qty-btn" onclick="changeQty(event,'premade',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card" id="card-cooked" onclick="toggleCard('cooked')">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Cooked Beef Samosas (5 Pieces)</div>
+          <div class="card-desc">Hot, crispy, and ready to eat 😋</div>
+        </div>
+        <div class="card-badge">KES 500</div>
+      </div>
+      <div class="card-actions">
+        <button class="select-btn" id="btn-cooked">Select</button>
+        <div class="qty-control" id="qty-cooked">
+          <button class="qty-btn" onclick="changeQty(event,'cooked',-1)">−</button>
+          <span class="qty-num" id="num-cooked">1</span>
+          <button class="qty-btn" onclick="changeQty(event,'cooked',1)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER DETAILS -->
+  <div class="order-details">
+    <h3>📋 Order Details</h3>
+
+    <div class="form-group">
+      <label>Your Phone Number</label>
+      <input type="tel" id="phone" placeholder="e.g. 0712 345 678"/>
+    </div>
+
+    <div class="form-group">
+      <label>Delivery or Pickup?</label>
+      <div class="delivery-options">
+        <div class="delivery-opt active" id="opt-delivery" onclick="setDelivery('delivery')">
+          <span>🛵</span>Delivery
+        </div>
+        <div class="delivery-opt" id="opt-pickup" onclick="setDelivery('pickup')">
+          <span>🏃</span>Pickup
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group" id="location-group">
+      <label>Delivery Location</label>
+      <input type="text" id="location" placeholder="e.g. Westlands, Nairobi"/>
+    </div>
+
+    <div class="total-row">
+      <span class="total-label">Total Amount</span>
+      <span class="total-amount" id="total-display">KES 0</span>
+    </div>
+
+    <button class="confirm-btn" onclick="confirmOrder()">🥟 Confirm Order</button>
+
+    <div class="success-toast" id="success-toast">
+      <h3>Asante sana 🙌 Hii ni yetu!</h3>
+      <p>Your order has been received. We're preparing your samosas now!</p>
+      <a class="whatsapp-btn" id="whatsapp-link" href="#" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Continue on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- LIVE TALLY -->
+  <div class="tally-section">
+    <div class="tally-title"><div class="tally-dot"></div> Live Order Tally</div>
+    <div class="tally-grid">
+      <div class="tally-card">
+        <div class="tally-num" id="t-premade">0</div>
+        <div class="tally-label">Premade Orders</div>
+      </div>
+      <div class="tally-card">
+        <div class="tally-num" id="t-cooked">0</div>
+        <div class="tally-label">Cooked Orders</div>
+      </div>
+      <div class="tally-card full">
+        <div class="tally-num" id="t-total">0</div>
+        <div class="tally-label">🥟 Total Samosas Sold Today</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM CTA -->
+  <div class="cta-section">
+    <h2>Don't just hear about it…</h2>
+    <p>TASTE IT. 🥟🔥</p>
+    <button class="cta-btn" onclick="document.getElementById('card-premade').scrollIntoView({behavior:'smooth'})">Order Now 🛵</button>
+    <div class="trust-badge">🌟 150+ samosas sold on our last drop — join the craze!</div>
+  </div>
+
+</div>
+
+<div class="footer">© 2024 SamoBite · <em>One bite, umerudi tena</em> 🥟</div>
+
+<script>
+  // ── State ─────────────────────────────
+  const state = {
+    premade: { selected: false, qty: 1, price: 400 },
+    cooked:  { selected: false, qty: 1, price: 500 },
+    delivery: 'delivery',
+    tallies: { premade: 0, cooked: 0 }
+  };
+
+  // ── Toggle card ───────────────────────
+  function toggleCard(type) {
+    const s = state[type];
+    s.selected = !s.selected;
+
+    const card = document.getElementById('card-' + type);
+    const btn  = document.getElementById('btn-' + type);
+    const qty  = document.getElementById('qty-' + type);
+
+    if (s.selected) {
+      card.classList.add('selected');
+      btn.textContent = '✓ Selected';
+      btn.classList.add('selected-btn');
+      qty.classList.add('show');
+    } else {
+      card.classList.remove('selected');
+      btn.textContent = 'Select';
+      btn.classList.remove('selected-btn');
+      qty.classList.remove('show');
+    }
+    updateTotal();
+  }
+
+  // ── Quantity ──────────────────────────
+  function changeQty(e, type, delta) {
+    e.stopPropagation();
+    const s = state[type];
+    s.qty = Math.max(1, s.qty + delta);
+    document.getElementById('num-' + type).textContent = s.qty;
+    updateTotal();
+  }
+
+  // ── Total ─────────────────────────────
+  function updateTotal() {
+    let total = 0;
+    if (state.premade.selected) total += state.premade.qty * state.premade.price;
+    if (state.cooked.selected)  total += state.cooked.qty  * state.cooked.price;
+    document.getElementById('total-display').textContent = 'KES ' + total.toLocaleString();
+  }
+
+  // ── Delivery toggle ───────────────────
+  function setDelivery(type) {
+    state.delivery = type;
+    document.getElementById('opt-delivery').classList.toggle('active', type === 'delivery');
+    document.getElementById('opt-pickup').classList.toggle('active',   type === 'pickup');
+    document.getElementById('location-group').style.display = type === 'delivery' ? '' : 'none';
+  }
+
+  // ── Confirm order ─────────────────────
+  function confirmOrder() {
+    if (!state.premade.selected && !state.cooked.selected) {
+      alert('Please select at least one item! 🥟');
+      return;
+    }
+    const phone = document.getElementById('phone').value.trim();
+    if (!phone) { alert('Please enter your phone number 📞'); return; }
+
+    // Update tallies
+    if (state.premade.selected) {
+      state.tallies.premade += state.premade.qty;
+      document.getElementById('t-premade').textContent = state.tallies.premade;
+    }
+    if (state.cooked.selected) {
+      state.tallies.cooked += state.cooked.qty;
+      document.getElementById('t-cooked').textContent = state.tallies.cooked;
+    }
+    const totalSamosas = state.tallies.premade + (state.tallies.cooked * 5);
+    document.getElementById('t-total').textContent = totalSamosas;
+
+    // Build WhatsApp message
+    let msg = 'Hello SamoBite! 🥟%0A%0A*New Order:*%0A';
+    if (state.premade.selected) msg += `• Premade Beef Samosas x${state.premade.qty} = KES ${state.premade.qty * 400}%0A`;
+    if (state.cooked.selected)  msg += `• Cooked Beef Samosas (5pc) x${state.cooked.qty} = KES ${state.cooked.qty * 500}%0A`;
+    let total = 0;
+    if (state.premade.selected) total += state.premade.qty * 400;
+    if (state.cooked.selected)  total += state.cooked.qty  * 500;
+    msg += `%0A*Total: KES ${total.toLocaleString()}*%0APhone: ${phone}`;
+    if (state.delivery === 'delivery') {
+      const loc = document.getElementById('location').value;
+      if (loc) msg += `%0ADelivery to: ${loc}`;
+    } else {
+      msg += '%0APickup order';
+    }
+    document.getElementById('whatsapp-link').href = `https://wa.me/254700000000?text=${msg}`;
+
+    // Show success
+    const toast = document.getElementById('success-toast');
+    toast.classList.add('show');
+    toast.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    // Confetti-style floating emojis
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => spawnEmoji(), i * 130);
+    }
+  }
+
+  function spawnEmoji() {
+    const el = document.createElement('div');
+    el.className = 'float-emoji';
+    el.textContent = ['🥟','🔥','😋','✨'][Math.floor(Math.random()*4)];
+    el.style.left = (20 + Math.random() * 60) + 'vw';
+    el.style.bottom = '80px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1300);
+  }
+
+  // Init
+  updateTotal();
+</script>
+</body>
+</html>
